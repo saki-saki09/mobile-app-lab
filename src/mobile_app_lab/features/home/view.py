@@ -15,7 +15,7 @@ from mobile_app_lab.shared.components.info_card import build_info_card
 
 def build_home_view(page: ft.Page) -> ft.Control:
     """
-    Creates and returns the home screen.
+    Creates and returns the responsive home screen.
     """
 
     def handle_start_click(e):
@@ -37,7 +37,7 @@ def build_home_view(page: ft.Page) -> ft.Control:
                 APP_NAME,
                 size=30,
                 weight=ft.FontWeight.BOLD,
-                text_align = ft.TextAlign.CENTER,
+                text_align=ft.TextAlign.CENTER,
             ),
             ft.Text(
                 "Welcome to your first Flet application!",
@@ -77,17 +77,38 @@ def build_home_view(page: ft.Page) -> ft.Control:
         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
     )
 
-    return ft.Container(
-        content=ft.Column(
+    # Choose the layout according to available screen width.
+    if page.width is not None and page.width >= 1000:
+        main_content = ft.Row(
+            controls=[
+                ft.Container(
+                    content=welcome_section,
+                    expand=True,
+                    alignment=ft.Alignment.CENTER,
+                ),
+                ft.Container(
+                    content=info_section,
+                    expand=True,
+                ),
+            ],
+            spacing=40,
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        )
+
+    else:
+        main_content = ft.Column(
             controls=[
                 welcome_section,
                 info_section,
             ],
+            scroll=ft.ScrollMode.AUTO,
             spacing=30,
             horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-            scroll=ft.ScrollMode.AUTO,
-        ),
+        )
+
+    return ft.Container(
+        content=main_content,
         expand=True,
         padding=30,
-        alignment=ft.Alignment.TOP_CENTER,
+        alignment=ft.Alignment.CENTER,
     )
