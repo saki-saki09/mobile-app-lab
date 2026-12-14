@@ -83,12 +83,12 @@ def build_home_view(page: ft.Page) -> ft.Control:
             controls=[
                 ft.Container(
                     content=welcome_section,
-                    expand=True,
+                    expand=55,
                     alignment=ft.Alignment.CENTER,
                 ),
                 ft.Container(
                     content=info_section,
-                    expand=True,
+                    expand=45,
                 ),
             ],
             spacing=40,
@@ -107,8 +107,12 @@ def build_home_view(page: ft.Page) -> ft.Control:
         )
 
     return ft.Container(
-        content=main_content,
-        expand=True,
-        padding=30,
-        alignment=ft.Alignment.CENTER,
+        content=ft.Container(
+            content = main_content,
+            max_width = 1200,
+            width = float("inf"),
+            padding = 30,
+        ),
+        expand = True,
+        alignment = ft.Alignment.CENTER,
     )
