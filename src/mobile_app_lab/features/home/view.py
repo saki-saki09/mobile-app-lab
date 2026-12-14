@@ -96,7 +96,7 @@ def build_home_view(page: ft.Page) -> ft.Control:
         )
 
     else:
-        main_content = ft.Column(
+        main_content=ft.Column(
             controls=[
                 welcome_section,
                 info_section,

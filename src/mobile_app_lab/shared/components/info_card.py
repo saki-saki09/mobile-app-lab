@@ -10,6 +10,9 @@ def build_info_card(
     icon_name: str,
     title: str,
     description: str,
+    icon_size: int = 24,
+    card_padding: int = 20,
+    card_radius: int = 12,
 ) -> ft.Container:
 
     return ft.Container(
@@ -17,7 +20,7 @@ def build_info_card(
             controls=[
                 ft.Icon(
                     icon=getattr(ft.Icons, icon_name),
-                    size=24,
+                    size=icon_size,
                 ),
                 ft.Column(
                     controls=[
@@ -38,6 +41,6 @@ def build_info_card(
             spacing=16,
             vertical_alignment=ft.CrossAxisAlignment.CENTER,
         ),
-        padding=20,
-        border_radius=12,
+        padding=card_padding,
+        border_radius=card_radius,
     )
