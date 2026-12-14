@@ -5,7 +5,10 @@ Main application configuration and UI assembly.
 
 import flet as ft
 
-from mobile_app_lab.core.config import APP_NAME
+from mobile_app_lab.core.config import (
+    APP_NAME,
+    is_wide_layout,
+)
 from mobile_app_lab.features.home.view import build_home_view
 
 
@@ -33,12 +36,10 @@ def initialize_app(page: ft.Page) -> None:
     )
 
     # Remember the initial layout mode.
-    is_wide_layout = (
-        page.width is not None and page.width >= 1000
-    )
+    current_is_wide_layout = is_wide_layout(page.width or 0)
 
     def update_screen_dimensions(e=None):
-        nonlocal is_wide_layout
+        nonlocal current_is_wide_layout
 
         # Update the displayed screen dimensions.
         width = page.width or 0
@@ -50,14 +51,14 @@ def initialize_app(page: ft.Page) -> None:
         )
 
         # Determine whether the layout mode has changed.
-        new_is_wide_layout = width >= 1000
+        new_is_wide_layout = is_wide_layout(width)
 
-        if new_is_wide_layout != is_wide_layout:
+        if new_is_wide_layout != current_is_wide_layout:
 
             # Rebuild the home screen with the new layout.
             page.controls[0] = build_home_view(page)
 
-            is_wide_layout = new_is_wide_layout
+            current_is_wide_layout = new_is_wide_layout
 
         page.update()
 

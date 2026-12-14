@@ -18,7 +18,7 @@ def build_home_view(page: ft.Page) -> ft.Control:
     Creates and returns the responsive home screen.
     """
 
-    def handle_start_click(e):
+    def handle_start_click(e: ft.Event[ft.Button]) -> None:
         page.show_dialog(
             ft.SnackBar(
                 content=ft.Text(
