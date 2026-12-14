@@ -8,6 +8,7 @@ import flet as ft
 from mobile_app_lab.core.config import (
     APP_NAME,
     APP_DESCRIPTION,
+    is_wide_layout,
 )
 
 from mobile_app_lab.shared.components.info_card import build_info_card
@@ -78,7 +79,7 @@ def build_home_view(page: ft.Page) -> ft.Control:
     )
 
     # Choose the layout according to available screen width.
-    if page.width is not None and page.width >= 1000:
+    if is_wide_layout(page.width or 0):
         main_content = ft.Row(
             controls=[
                 ft.Container(
